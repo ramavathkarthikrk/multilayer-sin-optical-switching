@@ -1,0 +1,111 @@
+\section{Introduction}\label{sec:intro}
+
+Temperature is measured more often than any other physical quantity, and in many settings the
+number of measurement points matters as much as the accuracy of each one: thermal maps of
+processors and power modules, temperature profiles in reactors and furnaces, and the
+calibration of distributed thermal processes all need tens to hundreds of sensors. Optical
+thermometers suit these settings because they are passive at the measurement point, immune to
+electromagnetic interference and can be read over fibre
+\citep{Grattan2000,Lee2003,Kersey1997}. Integrated photonic versions add small size and
+wafer-scale fabrication: silicon ring resonators resolve millikelvin changes
+\citep{Xu2014,Kim2010}, silicon Bragg gratings work from 5 to 160~$^\circ$C \citep{Klimov2015},
+and recent metrology work has identified the effects that limit their accuracy at the 10~mK
+level \citep{Janz2023,Dedyulin2022}.
+
+The cost of an integrated thermometer system, however, sits mostly outside the sensor: in the
+swept laser, the wavelength reference, the photodetectors and the electronics that digitise
+each channel. If every sensor needs its own detector, the system scales linearly in its most
+expensive parts. Fibre sensing solved the same problem with wavelength-, time- and
+space-division multiplexing \citep{Kersey1993,Kersey1997,Rao1997,Lu2019}. On a photonic chip a
+further option exists: a network of integrated switches that connects one sensor at a time to a
+shared detector. Large integrated switch matrices are well developed for data-centre traffic
+\citep{Lee2019,Cheng2018,Tanizawa2015,Suzuki2020,Seok2016}, and an array of photonic
+temperature cells addressed through a tree switch has been proposed recently \citep{Udoy2026}.
+
+A switch that routes data has done its job when the bit error rate is low enough. A switch that
+routes a \emph{measurement} has a stricter job: it must not change the number that the
+measurement returns. Loss lowers the signal-to-noise ratio and so the precision; light leaking
+from other sensors through imperfect switch states can shift the fitted value of the selected
+sensor and so bias it; and drifts of the switch state between calibration and use can move the
+calibration. These effects depend on how the sensor encodes temperature (in a resonance
+wavelength, an intensity or a ratio of two colours), on the coherence of the light, and on the
+network topology. We have not found a treatment that turns them into design limits for
+switched thermometry, although each ingredient is well known in its own field: coherent
+crosstalk in optical networks \citep{Goldstein1995}, extinction limits of Mach--Zehnder
+switches set by coupler errors \citep{Miller2015,Zhu2018}, and resonance-fitting accuracy in
+photonic thermometers \citep{Janz2023}.
+
+This paper has two aims. The first is a critical review of optical thermometry and pyrometry,
+of sensor multiplexing and of integrated switching, organised around the question of what a
+switch does to a measurement. The second is a quantitative framework, derived here, that turns
+that question into design rules: how many sensors one detector can serve, how much switch
+leakage and loss a given accuracy allows, and which topology meets the requirements with the
+fewest switching elements. We anchor the numbers to a specific platform, the low-loss TriPleX
+asymmetric double-stripe (ADS) Si$_3$N$_4$ waveguide \citep{Roeloffzen2018,Worhoff2015}, which
+is the waveguide of the author's thesis device, and we keep every assumption explicit so that
+the rules can be re-evaluated for other platforms. The analytic results are checked against a
+field-level Monte Carlo simulation, and we ask, as a separate question, whether machine-learning
+surrogates add anything over the physics.
+
+The contributions are: (i) an operational definition of measurement-neutral switching with
+separate bias and noise tolerances (Section~\ref{sec:neutral}); (ii) closed-form expressions
+for the noise floor (a Cram\'er--Rao bound) and for the crosstalk bias of resonance, intensity
+and two-colour sensors routed through switch trees, with the coherent case treated explicitly
+(Section~\ref{sec:math}); (iii) a comparison of passive, single-tree, dual-tree, crossbar and
+Spanke topologies by loss, element count and crosstalk (Section~\ref{sec:arch}); (iv) design
+rules R1--R9 and design charts, checked against simulation (Sections~\ref{sec:results} and
+\ref{sec:rules}); and (v) a test of machine-learning surrogates with no overlap between training and test designs
+(Section~\ref{sec:ml}). Section~\ref{sec:limits} lists what the work does not show.
+
+\section{Fundamentals of optical thermometry and pyrometry}\label{sec:fund}
+
+\subsection{How optical sensors encode temperature}
+Optical temperature sensors fall into three groups by what carries the information. In
+\emph{resonance- or wavelength-encoded} sensors the temperature moves a spectral feature: the
+Bragg wavelength of a grating, the resonance of a ring or a Fabry--P\'erot cavity. Fibre Bragg
+gratings shift by about 10~pm/K \citep{Kersey1997,Rao1997}; silicon rings by about 80~pm/K
+because of silicon's large thermo-optic coefficient \citep{Xu2014,Janz2023}; Si$_3$N$_4$ rings
+by roughly 10--20~pm/K, because the nitride coefficient is about $2.5\times10^{-5}$~K$^{-1}$
+\citep{Arbabi2013,Elshaari2016}. The read-out is a wavelength measurement, so it does not
+depend on the absolute optical power, which is the property that makes these sensors attractive
+for switched read-out.
+
+\emph{Intensity-encoded} sensors convert temperature into transmitted or emitted power:
+absorption edges, temperature-dependent coupling, or fluorescence intensity. The fluorescence
+intensity ratio technique uses two emission bands of one material to cancel most power
+fluctuations \citep{Wade2003}, and luminescent nanothermometers extend the idea to the
+nanoscale \citep{Brites2012}. Any loss change between calibration and use enters such a reading
+directly unless it is referenced.
+
+\emph{Radiation pyrometry} measures the thermal emission of the target itself, with no light
+source. Single-colour pyrometry needs the emissivity; two-colour (ratio) pyrometry cancels a
+grey emissivity by taking the ratio of two bands \citep{Muller2001,Araujo2017}. Fibre-coupled
+high-temperature probes date back to the sapphire-fibre thermometer of \citet{Dils1983}.
+Distributed sensing over fibre, by Raman \citep{Dakin1985} or Brillouin and Rayleigh scattering
+\citep{Lu2019}, is a fourth family, but it relies on time-of-flight in long fibres and is not
+considered further.
+
+\subsection{Integrated photonic thermometers}
+On-chip thermometers are mostly resonance-encoded. Silicon ring resonators made in a standard
+CMOS process were demonstrated as temperature sensors \citep{Kim2010}; \citet{Xu2014} resolved
+1~mK with a ring read by a swept laser; silicon Bragg gratings covered 5--160~$^\circ$C with
+calibrated uncertainty \citep{Klimov2015}. \citet{Janz2023} analysed what limits accuracy at the
+10~mK level and identified, among others, power-dependent effects and spurious reflections in
+the optical path that distort the resonance line shape. That last point is directly relevant here:
+light that reaches the detector by an unintended path distorts the line shape in the same way,
+and a switch network adds many such paths. Si$_3$N$_4$ offers lower propagation loss than
+silicon \citep{Bauters2011,Blumenthal2018,Liu2021} and a smaller thermo-optic coefficient, so its
+rings are less sensitive per kelvin but can have much narrower lines.
+
+\subsection{The TriPleX ADS waveguide}
+TriPleX is a family of Si$_3$N$_4$/SiO$_2$ waveguides made by LPCVD on thermally oxidised
+silicon \citep{Worhoff2015,Roeloffzen2018}. The asymmetric double-stripe (ADS) geometry stacks a
+75~nm and a 175~nm Si$_3$N$_4$ stripe separated by 100~nm of TEOS oxide; at 1.1~$\mu$m width and
+an 82$^\circ$ etch angle its TE$_{00}$ mode at 1550~nm has a reported effective index of 1.535,
+a group index of 1.77, a 1.5$\times$1.2~$\mu$m mode-field diameter, a minimum bend radius of
+100~$\mu$m and propagation loss below 0.1~dB/cm \citep{Roeloffzen2018}. Thermo-optic phase
+shifters on this platform need about 300~mW per $\pi$ and switch in about 1~ms, while
+stress-optic actuators based on a PZT layer reduce the static power to microwatts
+\citep{Roeloffzen2018,Hosseini2015,Epping2017}. These figures matter for the present problem: the
+minimum bend radius fixes the smallest ring and hence the largest free spectral range (FSR),
+which limits wavelength multiplexing (Section~\ref{sec:rules}).

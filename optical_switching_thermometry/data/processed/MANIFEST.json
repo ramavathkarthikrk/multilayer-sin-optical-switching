@@ -1,0 +1,131 @@
+{
+  "datasets": {
+    "D1": {
+      "registered_utc": "2026-12-20T06:48:38+00:00",
+      "note": "files produced by an earlier full run of the same generator; regenerate with --only D1",
+      "config": {
+        "n_samples": 300,
+        "seed": 0,
+        "provenance": "analytical outputs (mode solver) on synthetic geometry samples",
+        "ranges": "src/waveguide.py:SWEEP_RANGES",
+        "grid_um": {
+          "dx": 0.05,
+          "dy": 0.025,
+          "note": "coarser than the 0.025 x 0.0125 um validation grid; at the nominal geometry S differs by 0.13% and n_eff by 5e-4"
+        }
+      },
+      "columns_provenance": {
+        "t_g1,t_int,t_g2,w,alpha_deg": "synthetic (Latin-hypercube geometry within fabrication tolerances), um/deg",
+        "neff,ng,dneff_dT,dlam_dT_pm_per_K,mfd_x_um,mfd_y_um,gamma_sin": "analytical (finite-difference mode solver)"
+      },
+      "files": [
+        {
+          "path": "data/processed/waveguide_geometry_sweep.csv",
+          "rows": 300,
+          "sha256": "b246392c957fe5b36a673c7ee9ccd151406cad606184525fef63f0e032edb729"
+        }
+      ],
+      "experimentally_measured": false
+    },
+    "D2": {
+      "registered_utc": "2026-12-20T06:48:38+00:00",
+      "note": "files produced by an earlier full run of the same generator; regenerate with --only D2",
+      "config": {
+        "n_chips": 8,
+        "seed_rule": "chip seed = 1000*config_id + chip index; temperature draws seed = 10000 + chip seed",
+        "grid": {
+          "arch": [
+            "os",
+            "is",
+            "ds"
+          ],
+          "s": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "sigma_k": [
+            0.01,
+            0.02,
+            0.03,
+            0.05,
+            0.08
+          ],
+          "rho": [
+            0.0,
+            0.5,
+            0.9
+          ],
+          "q_loaded": [
+            30000,
+            100000,
+            300000
+          ]
+        },
+        "fixed": {
+          "coherent": true,
+          "port": "drop",
+          "T0_K": 295.0,
+          "dT_range_K": 50.0,
+          "n_temp_draws": 3,
+          "pts_per_fwhm": 8,
+          "il_db": 0.3
+        },
+        "provenance": "synthetic (Monte Carlo of our field-level model)"
+      },
+      "columns_provenance": {
+        "arch,s,sigma_k,rho,q_loaded,config_id,chip,sensor": "synthetic (design grid and random chips)",
+        "err_K": "synthetic (worst routing-induced temperature error from the field-level simulation), K",
+        "A,X": "synthetic (leaked field amplitude / power computed from the chip's MZI coefficients)",
+        "S_um_K,gamma_um": "analytical (ring model), um/K and um"
+      },
+      "files": [
+        {
+          "path": "data/processed/mc_sensor_records.csv.gz",
+          "rows": 136080,
+          "sha256": "6aeb0990593b3498390bbfc2f3112a4f6b28fa5fa664166988a96afc89ecdb14"
+        },
+        {
+          "path": "data/processed/mc_design_summary.csv",
+          "rows": 810,
+          "sha256": "7950cfc249b8bf20a3a49bb2ff2359a9fff380eddf12716ddfd74f747da8ceeb"
+        }
+      ],
+      "experimentally_measured": false
+    },
+    "D5": {
+      "registered_utc": "2026-12-20T06:48:38+00:00",
+      "note": "files produced by an earlier full run of the same generator; regenerate with --only D5",
+      "config": {
+        "n_rows": 20000,
+        "seed": 42,
+        "ranges": "src/system_dataset.py:PARAMS (each with its provenance and justification)",
+        "provenance": "synthetic inputs (Latin hypercube), analytical outputs (rules M1-M4, R1-R5)"
+      },
+      "columns_provenance": {
+        "topology,N,D,K and every input in src/system_dataset.PARAMS": "synthetic inputs (Latin hypercube); ranges labelled literature/analytical/synthetic in PARAMS",
+        "il_db,p_rx_w,sigma_rel,sigma_T_K,bias_bound_K,bias_p95_K,k_max,*_ok,feasible,elements,stages": "analytical (rules M1-M4, R1-R5)"
+      },
+      "files": [
+        {
+          "path": "data/processed/system_design_space.csv.gz",
+          "rows": 20000,
+          "sha256": "7bba035d5b68c2704b0870729579c117a8d79d67dc4d50f251c06b0a83473ad1"
+        }
+      ],
+      "experimentally_measured": false
+    }
+  },
+  "software": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  }
+}

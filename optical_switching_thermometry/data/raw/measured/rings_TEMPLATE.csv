@@ -1,0 +1,2 @@
+chip_id,ring_id,radius_um,port,q_loaded,extinction_or_peak_db,S_pm_per_K,T_range_C,instrument,date,provenance,notes
+EXAMPLE_ROW_DELETE_ME,R1,100,drop,100000,-0.3,14.0,20-70,TLS+hot stage,2027-01-15,experimental,"S from linear fit of resonance vs stage temperature"

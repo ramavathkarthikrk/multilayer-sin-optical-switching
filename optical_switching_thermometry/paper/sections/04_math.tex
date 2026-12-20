@@ -1,0 +1,132 @@
+\section{Measurement neutrality}\label{sec:neutral}
+
+Let $\hat T_i^{\mathrm{dir}}$ be the temperature that sensor $i$ reports when read directly, and
+$\hat T_i^{\mathrm{net}}$ the value read through the network, both converted with a calibration
+taken \emph{through the network} at a reference state $\Theta_0$ (all sensors at $T_0$, switch
+states as used). Let $\Theta$ range over the operating conditions: the temperatures of all
+other sensors within the operating span, and the switch settings that the read-out sequence
+uses. We call the network \emph{measurement-neutral for sensor $i$ at tolerances
+$(\delta T_b,\sigma_{T,\max})$} if
+\begin{align}
+\sup_{\Theta}\left|\,\mathbb{E}\!\left[\hat T_i^{\mathrm{net}}(\Theta)\right] - T_i\right| &\le \delta T_b, \label{eq:neutral-bias}\\
+\mathrm{std}\!\left[\hat T_i^{\mathrm{net}}\right] &\le \sigma_{T,\max}. \label{eq:neutral-noise}
+\end{align}
+Three remarks make the definition usable. First, a static path loss or a static spectral tilt
+is removed by calibration through the network, so it does not count against $\delta T_b$; only
+the part of the error that changes with $\Theta$ does. Switch leakage is the main example: the
+light that leaks in from other sensors depends on \emph{their} temperatures, which the
+calibration cannot know. Second, neutrality is not zero loss: loss reduces precision, and enters
+through \eqref{eq:neutral-noise}. Third, the tolerances belong to the application, so we state
+every rule as a function of them and quote numbers for $\delta T_b=10$~mK and
+$\sigma_{T,\max}=10$~mK as an example only.
+
+\section{Mathematical framework}\label{sec:math}
+
+\subsection{Waveguide and ring sensor}\label{sec:wg}
+A ring of circumference $L$ resonates when $n_{\mathrm{eff}}(\lambda,T)L=m\lambda$.
+Differentiating at fixed order $m$ gives the sensitivity
+\begin{equation}
+S=\frac{d\lambda_{\mathrm{res}}}{dT}=\frac{\lambda}{n_g}\frac{\partial n_{\mathrm{eff}}}{\partial T},\qquad n_g=n_{\mathrm{eff}}-\lambda\frac{\partial n_{\mathrm{eff}}}{\partial\lambda}. \label{eq:S}
+\end{equation}
+We compute $n_{\mathrm{eff}}$, $n_g$ and $\partial n_{\mathrm{eff}}/\partial T$ with a
+semi-vectorial finite-difference solver for the quasi-TE mode of the ADS cross-section, using
+the Sellmeier models of LPCVD Si$_3$N$_4$ \citep{Luke2015} and fused silica \citep{Malitson1965}
+and the thermo-optic coefficients $2.45\times10^{-5}$ and $0.95\times10^{-5}$~K$^{-1}$
+\citep{Arbabi2013}. Substrate expansion would add about 3.4~pm/K to $S$; we leave it out, which
+makes all errors in kelvin conservative. For a ring of loaded linewidth $\Gamma$ (FWHM) the
+spectrum is Lorentzian near resonance, $Q_L=\lambda/\Gamma$ and $\mathrm{FSR}=\lambda^2/(n_gL)$
+\citep{Bogaerts2011}.
+
+\subsection{Switch element}
+An MZI with couplers of power ratio $\kappa_k=\tfrac12+\delta_k$ and a calibrated phase routes
+light with residual leakage
+\begin{equation}
+\begin{aligned}
+\varepsilon_{\mathrm{bar}}&=\Bigl(\sqrt{\kappa_1(1-\kappa_2)}-\sqrt{\kappa_2(1-\kappa_1)}\Bigr)^2\approx(\delta_1-\delta_2)^2,\\
+\varepsilon_{\mathrm{cross}}&=\Bigl(\sqrt{\kappa_1\kappa_2}-\sqrt{(1-\kappa_1)(1-\kappa_2)}\Bigr)^2\approx(\delta_1+\delta_2)^2.
+\end{aligned}\label{eq:eps}
+\end{equation}
+If $\delta_k\sim\mathcal N(0,\sigma_\kappa^2)$ with chip-wide correlation $\rho$, then
+$\langle\varepsilon_{\mathrm{bar}}\rangle=2\sigma_\kappa^2(1-\rho)$ and
+$\langle\varepsilon_{\mathrm{cross}}\rangle=2\sigma_\kappa^2(1+\rho)$. Each element also has an
+excess loss $IL_{\mathrm{sw}}$.
+
+\subsection{Loss and power budget}
+The worst-path loss from laser to detector is
+\begin{equation}
+IL = s_{\mathrm{sw}}\,IL_{\mathrm{sw}} + 10\log_{10}F_{\mathrm{pass}} + s_{\mathrm{pass}}\,IL_{\mathrm{split}} + \alpha\,\ell + 2\eta_c, \label{eq:IL}
+\end{equation}
+where $s_{\mathrm{sw}}$ is the number of switch elements in the path ($\log_2 n$ for OS and IS,
+$2\log_2 n$ for DS, up to $P+D-1$ for a crossbar), $F_{\mathrm{pass}}$ the passive splitting or
+combining factor ($P$ for OS and IS, $D$ for DS, $Pn$ for the star), $IL_{\mathrm{split}}$ the
+excess loss per passive stage, $\alpha\ell$ the propagation loss and $\eta_c$ the loss per fibre
+facet. The received power is $P_{\mathrm{rx}}=P_0\,10^{-IL/10}\,c^2$, with $c^2$ the peak drop
+transmission of the ring.
+
+\subsection{Leakage through a tree}
+To first order, light from an unselected port reaches the detector after one ``wrong turn''. In
+OS and IS trees every lit port leaks through one element per stage, so with $s=\log_2 n$ stages
+the leaked power is $X\simeq s\varepsilon$ and the worst-case coherent field amplitude is
+$A\simeq s\sqrt{\varepsilon}$. In a dual tree a path through an unselected sensor needs a wrong
+turn in the input tree \emph{and} in the output tree, both at the same stage, so
+$A\simeq s\varepsilon$ and $X\simeq s\varepsilon^2$: the leakage becomes second order.
+
+\subsection{Noise floor of a resonance read-out}
+For a Lorentzian of depth (or peak) $D_p$ and FWHM $\Gamma$, swept over a window $W$ in a dwell
+time $\tau$ with white noise of relative spectral density $\sigma_{\mathrm{rel}}$ (per
+$\sqrt{\mathrm{Hz}}$), the Cram\'er--Rao bound on the resonance position is (derivation in the
+supporting document)
+\begin{equation}
+\begin{aligned}
+&\sigma_\lambda=\frac{\sigma_{\mathrm{rel}}}{D_p}\sqrt{\frac{W\Gamma}{\pi\tau}},\qquad
+\sigma_T=\frac{\sigma_\lambda}{S},\\
+&\sigma_{\mathrm{rel}}=\frac{\sqrt{(R\,\mathrm{NEP})^2+2qRP_{\mathrm{rx}}+\mathrm{RIN}\,(RP_{\mathrm{rx}})^2}}{RP_{\mathrm{rx}}}.
+\end{aligned} \label{eq:crb}
+\end{equation}
+The number of samples drops out. With $n$ ports per detector and a frame time $T_f$,
+$\tau=T_f/n$, so $\sigma_T\propto\sqrt{n}\,10^{IL(n)/20}$ when detector noise dominates.
+
+\subsection{Crosstalk bias of a resonance read-out}
+\emph{Incoherent leakage} of power fraction $X$ from an identical resonance at offset $\Delta$
+shifts a least-squares Lorentzian fit by $\delta\lambda=X\int g f_j/\int g^2$, with $g$ the
+derivative of the line shape with respect to its centre. Over a $\pm5\Gamma$ fit window the
+worst case is
+\begin{equation}
+|\delta\lambda|\le 0.325\,X\,\Gamma\qquad(\Delta=0.575\,\Gamma). \label{eq:inc}
+\end{equation}
+\emph{Coherent leakage} arises when one narrow-linewidth laser feeds every sensor: the leaked
+field adds to the signal field, and the cross term is linear in the leaked amplitude $A$. For
+the drop port of an add-drop ring with peak field transmission $c$, expanding
+$|d(\lambda)+Ae^{i\phi}|^2$ to first order gives
+\begin{equation}
+|\delta\lambda|\le\frac{A\,\Gamma}{2c}. \label{eq:coh-drop}
+\end{equation}
+For the through port of an all-pass ring with intrinsic share $\gamma_i=Q_L/Q_i$ the same
+expansion gives $|\delta\lambda|\le A\Gamma/(4\gamma_i)$. Because $A\simeq\sqrt{X}$, coherent
+leakage is far more harmful than incoherent leakage at the same power: at $X=-40$~dB,
+\eqref{eq:inc} gives $3\times10^{-5}\Gamma$ but \eqref{eq:coh-drop} gives $5\times10^{-3}\Gamma$.
+
+\subsection{Wavelength multiplexing on one port}
+$K$ rings in series on one bus must stay spectrally apart over the whole operating span
+$\Delta T_{\mathrm{range}}$. The far tail of a neighbour at distance $\Delta\gg\Gamma$ shifts the
+fit by $\approx\Gamma^4/(16\Delta^3)$, so a guard $\Delta_g=(\Gamma^4/16S\,\delta T_b)^{1/3}$ keeps
+that bias below $\delta T_b$, and
+\begin{equation}
+K\le\left\lfloor\frac{\mathrm{FSR}}{S\,\Delta T_{\mathrm{range}}+\Delta_g+\sigma_{\mathrm{fab}}}\right\rfloor. \label{eq:K}
+\end{equation}
+
+\subsection{Intensity sensors and two-colour pyrometry}
+If temperature is read from power with logarithmic sensitivity $\beta=d\ln P/dT$, a change
+$\Delta L$ (dB) of path loss between calibration and use biases the reading by
+$0.230\,\Delta L/\beta$; incoherent leakage from a sensor $\rho$ times brighter adds
+$X\rho/\beta$, coherent leakage $2\sqrt{X\rho}/\beta$. A two-colour pyrometer reads
+$R=P(\lambda_1)/P(\lambda_2)$; in the Wien limit
+\begin{equation}
+\frac{d\ln R}{dT}=\frac{c_2}{T^2}\left(\frac{1}{\lambda_1}-\frac{1}{\lambda_2}\right), \label{eq:pyro}
+\end{equation}
+so a drift $\Delta L_{12}$ of the \emph{differential} loss between the two bands biases the
+reading by $0.230\,\Delta L_{12}/(d\ln R/dT)$. Thermal light is incoherent, but leakage from a
+hotter neighbour is weighted by its Planck radiance, which rises steeply with its temperature;
+we evaluate that bias by inverting the Planck ratio exactly. The power available is set by the
+single mode the waveguide accepts: per spatial mode and polarisation the spectral power is
+$h\nu/(e^{h\nu/k_BT}-1)$ per hertz.

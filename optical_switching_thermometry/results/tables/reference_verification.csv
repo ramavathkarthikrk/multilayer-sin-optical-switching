@@ -1,0 +1,57 @@
+key,doi,year,first_author,title,journal,cited_by,retracted
+Alagappan2019,10.1088/2040-8986/ab00d5,2019,Gandhi Alagappan,Deep learning models for effective refractive indices in silicon nitride waveguides,Journal of Optics,24,False
+Alagappan2019b,10.1364/JOSAB.36.002636,2019,Gandhi Alagappan,Universal deep learning representation of effective refractive index for photonics channel waveguides,Journal of the Optical Society of America B,9,False
+Araujo2017,10.1088/1361-6501/aa7b4b,2017,António Araújo,Multi-spectral pyrometry—a review,Measurement Science and Technology,150,False
+Arbabi2013,10.1364/OL.38.003878,2013,Amir Arbabi,Measurements of the refractive indices and thermo-optic coefficients of Si_3N_4 and SiO_x using microring resonances,Optics Letters,321,False
+Bao2025,10.1038/s41378-025-00911-9,2025,Peng Bao,Ultra-low-crosstalk silicon switches driven thermally and electrically,Microsystems &amp; Nanoengineering,20,False
+Bauters2011,10.1364/OE.19.003163,2011,Jared F. Bauters,Ultra-low-loss high-aspect-ratio Si_3N_4 waveguides,Optics Express,489,False
+Blumenthal2018,10.1109/JPROC.2018.2861576,2018,Daniel J. Blumenthal,Silicon Nitride in Silicon Photonics,Proceedings of the IEEE,643,False
+Bogaerts2011,10.1002/lpor.201100017,2011,W. Bogaerts,Silicon microring resonators,Laser &amp; Photonics Reviews,2536,False
+Bogaerts2020,10.1038/s41586-020-2764-0,2020,Wim Bogaerts,Programmable photonic circuits,Nature,1439,False
+Brites2012,10.1039/c2nr30663h,2012,Carlos D. S. Brites,Thermometry at the nanoscale,Nanoscale,1584,False
+Cheng2018,10.1364/OE.26.016022,2018,Qixiang Cheng,Photonic switching in high performance datacenters [Invited],Optics Express,240,False
+Dakin1985,10.1049/el:19850402,1985,J.P. Dakin,Distributed optical fibre Raman temperature sensor using a semiconductor light source and detector,Electronics Letters,487,False
+Dedyulin2022,10.1088/1361-6501/ac75b1,2022,S Dedyulin,Emerging technologies in the field of thermometry,Measurement Science and Technology,71,False
+Dils1983,10.1063/1.332199,1983,R. R. Dils,High-temperature optical fiber thermometer,Journal of Applied Physics,166,False
+Elshaari2016,10.1109/JPHOT.2016.2561622,2016,Ali W. Elshaari,Thermo-Optic Characterization of Silicon Nitride Resonators for Cryogenic Photonic Circuits,IEEE Photonics Journal,126,False
+Epping2017,10.1117/12.2266170,2017,Jörn P. Epping,Ultra-low-power stress-optics modulator for microwave photonics,SPIE Proceedings,7,False
+ErrandoHerranz2020,10.1109/JSTQE.2019.2943384,2020,Carlos Errando-Herranz,MEMS for Photonic Integrated Circuits,IEEE Journal of Selected Topics in Quantum Electronics,139,False
+Goldstein1995,10.1109/68.363365,1995,E.L. Goldstein,Scaling limitations in transparent optical networks due to low-level crosstalk,IEEE Photonics Technology Letters,142,False
+Grattan2000,10.1016/S0924-4247(99)00368-4,2000,K.T.V. Grattan,Fiber optic sensor technology: an overview,Sensors and Actuators A: Physical,781,False
+Hammond2019,10.1364/OE.27.029620,2019,Alec M. Hammond,Designing integrated photonic devices using artificial neural networks,Optics Express,76,False
+Harris2014,10.1364/OE.22.010487,2014,Nicholas C. Harris,"Efficient, compact and low loss thermo-optic phase shifter in silicon",Optics Express,417,False
+Hosseini2015,10.1364/OE.23.014018,2015,Naser Hosseini,Stress-optic modulator in TriPleX platform using a piezoelectric lead zirconate titanate (PZT) thin film,Optics Express,100,False
+Janz2023,10.1364/oe.499055,2023,S. Janz,Measurement accuracy in silicon photonic ring resonator thermometers: identifying and mitigating intrinsic impairments,Optics Express,20,False
+Kersey1993,10.1364/OL.18.001370,1993,A. D. Kersey,Multiplexed fiber Bragg grating strain-sensor system with a fiber Fabry–Perot wavelength filter,Optics Letters,577,False
+Kersey1997,10.1109/50.618377,1997,A.D. Kersey,Fiber grating sensors,Journal of Lightwave Technology,3223,False
+Kim2010,10.1364/OE.18.022215,2010,Gun-Duk Kim,Silicon photonic temperature sensor employing a ring resonator manufactured using a standard CMOS process,Optics Express,183,False
+Klimov2015,10.1364/OL.40.003934,2015,Nikolai N. Klimov,On-chip silicon waveguide Bragg grating photonic temperature sensor,Optics Letters,141,False
+Kokhanovskiy2021,10.3390/s21186188,2021,Alexey Kokhanovskiy,Highly Dense FBG Temperature Sensor Assisted with Deep Learning Algorithms,Sensors,20,False
+Lee2003,10.1016/S1068-5200(02)00527-8,2003,Byoungho Lee,Review of the present status of optical fiber sensors,Optical Fiber Technology,1552,False
+Lee2019,10.1109/JLT.2018.2876828,2019,Benjamin G. Lee,Silicon Photonic Switch Fabrics: Technology and Architecture,Journal of Lightwave Technology,104,False
+Liu2021,10.1038/s41467-021-21973-z,2021,Junqiu Liu,"High-yield, wafer-scale fabrication of ultralow-loss, dispersion-engineered silicon nitride photonic circuits",Nature Communications,449,False
+Liu2024,10.1117/1.OE.63.4.046103,2024,Pan Liu,Optimized demodulation of highly overlapped fiber Bragg grating sensor networks using two-stage deep learning approach,Optical Engineering,5,False
+Lu2019,10.1063/1.5113955,2019,Ping Lu,Distributed optical fiber sensing: Review and perspective,Applied Physics Reviews,888,False
+Luke2015,10.1364/OL.40.004823,2015,Kevin Luke,Broadband mid-infrared frequency comb generation in a Si_3N_4 microresonator,Optics Letters,655,False
+Malitson1965,10.1364/JOSA.55.001205,1965,I. H. Malitson,"Interspecimen Comparison of the Refractive Index of Fused Silica*,†",Journal of the Optical Society of America,4074,False
+Mikhail2024,10.3390/photonics11121198,2024,Thomas Mikhail,On-Chip Sensor Utilizing Concatenated Micro-Ring with Enhanced Temperature Invariance Using Deep Learning,Photonics,3,False
+Miller2015,10.1364/OPTICA.2.000747,2015,David A. B. Miller,Perfect optics with imperfect components,Optica,312,False
+Muller2001,10.1063/1.1384448,2001,B. Müller,Development of a fast fiber-optic two-color pyrometer for the temperature measurement of surfaces with varying emissivities,Review of Scientific Instruments,149,False
+Nejadriahi2020,10.1364/OE.396969,2020,Hani Nejadriahi,Thermo-optic properties of silicon-rich silicon nitride for on-chip applications,Optics Express,67,False
+Payne1994,10.1007/BF00708339,1994,F. P. Payne,A theoretical analysis of scattering loss from planar optical waveguides,Optical and Quantum Electronics,494,False
+Qiao2017,10.1038/srep42306,2017,Lei Qiao,32 × 32 silicon electro-optic switch with built-in monitors and balanced-status units,Scientific Reports,255,False
+Rao1997,10.1088/0957-0233/8/4/002,1997,Yun-Jiang Rao,In-fibre Bragg grating sensors,Measurement Science and Technology,1470,False
+Roeloffzen2018,10.1109/JSTQE.2018.2793945,2018,Chris G. H. Roeloffzen,Low-Loss Si3N4 TriPleX Optical Waveguides: Technology and Applications Overview,IEEE Journal of Selected Topics in Quantum Electronics,405,False
+Seok2016,10.1364/OPTICA.3.000064,2016,Tae Joon Seok,Large-scale broadband digital silicon photonic switches with vertical adiabatic couplers,Optica,298,False
+Seok2019,10.1364/OPTICA.6.000490,2019,Tae Joon Seok,Wafer-scale silicon photonic switches beyond die size limit,Optica,212,False
+Song2021,10.1364/ofc.2021.tu5b.3,2021,Lijia Song,Calibration-Free Mach-Zehnder Silicon-Photonic Switch,Optical Fiber Communication Conference (OFC) 2021,0,False
+Spanke1987,10.1109/mcom.1987.1093615,1987,R. Spanke,Architectures for guided-wave optical space switching systems,IEEE Communications Magazine,125,False
+Suzuki2019,10.1109/JLT.2018.2867575,2019,Keijiro Suzuki,Low-Insertion-Loss and Power-Efficient 32 × 32 Silicon Photonics Switch With Extremely High-Δ Silica PLC Connector,Journal of Lightwave Technology,143,False
+Suzuki2020,10.1109/JLT.2019.2934768,2020,Keijiro Suzuki,"Low-Loss, Low-Crosstalk, and Large-Scale Optical Switch Based on Silicon Photonics",Journal of Lightwave Technology,59,False
+Tanizawa2015,10.1364/OE.23.017599,2015,Ken Tanizawa,Ultra-compact 32 × 32 strictly-non-blocking Si-wire optical switch with fan-out LGA interposer,Optics Express,186,False
+Udoy2026,10.1038/s41598-026-72407-z,2026,Md Rahatul Islam Udoy,ThermoPix: an electronic-photonic temperature sensor array with microsecond row readout,Scientific Reports,0,False
+Wade2003,10.1063/1.1606526,2003,S. A. Wade,Fluorescence intensity ratio technique for optical fiber point temperature sensing,Journal of Applied Physics,1284,False
+Wiecha2021,10.1364/PRJ.415960,2021,Peter R. Wiecha,Deep learning in nano-photonics: inverse design and beyond,Photonics Research,546,False
+Worhoff2015,10.1515/aot-2015-0016,2015,Kerstin Wörhoff,TriPleX: a versatile dielectric photonic platform,Advanced Optical Technologies,222,False
+Xu2014,10.1364/OE.22.003098,2014,Haitan Xu,Ultra-sensitive chip-based photonic temperature sensor using ring resonator structures,Optics Express,147,False
+Zhu2018,10.1109/jphot.2018.2857700,2018,Rui Zhu,Towards High Extinction Ratio in Silicon Thermo-Optic Switches—Unravelling Complexity of Fabrication Variation,IEEE Photonics Journal,7,False

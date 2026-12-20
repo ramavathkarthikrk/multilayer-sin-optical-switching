@@ -1,0 +1,122 @@
+\section{Design rules for scalable sensor multiplexing}\label{sec:rules}
+
+Table~\ref{tab:rules} collects the rules. Each is stated with its parameters so that it can be
+re-evaluated for another sensor, platform or tolerance; the numbers in the last column are for
+the TriPleX ADS ring at $Q_L=10^5$, $\delta T_b=\sigma_{T,\max}=10$~mK and are examples, not
+universal limits. Figure~\ref{fig:framework} shows the order in which to apply them.
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Design rules for measurement-neutral switched read-out. $S$: sensitivity; $\Gamma$:
+linewidth; $c$: drop-port peak field transmission; $s=\log_2 n$; $\rho$: coupler-error
+correlation. ``Bound'' values are first-order worst cases; ``MC'' values use the
+95th-percentile factor 0.30 from the Monte Carlo simulation.}
+\label{tab:rules}
+\begin{tabular}{p{0.6cm}p{2.6cm}p{6.4cm}p{4.6cm}}
+\toprule
+Rule & Quantity & Condition & Example (ADS ring, 10~mK) \\
+\midrule
+R1 & Noise / sensors per detector & $\sigma_T=\frac{\sigma_{\mathrm{rel}}(P_{\mathrm{rx}})}{S}\sqrt{\frac{W\Gamma n}{\pi T_f}}\le\sigma_{T,\max}$, $P_{\mathrm{rx}}=P_0 10^{-IL(n)/10}c^2$ & not limiting at 10~mW, 1~s frame for $n\le64$ \\
+R2 & Element leakage & coherent: $A\le 2cS\delta T_b/\Gamma$; single tree $\varepsilon\le(A/s)^2$, dual tree $\varepsilon\le A/s$; incoherent: $s\varepsilon\le S\delta T_b/(0.325\Gamma)$ & 16 ports: single $-47$~dB (bound), $-37$~dB (MC); dual $-24$~dB (bound), $-18$~dB (MC) \\
+R3 & Coupler fabrication & $\sigma_\kappa\le\sqrt{\varepsilon_{\max}/(7.68(1+\rho))}$ & dual tree, $\rho=0.5$: $\sigma_\kappa\le0.020$ (bound) \\
+R4 & Rings per port (WDM) & $K\le\mathrm{FSR}/(S\Delta T_{\mathrm{range}}+\Delta_g+\sigma_{\mathrm{fab}})$, $\Delta_g=(\Gamma^4/16S\delta T_b)^{1/3}$ & $\Delta_g=29$~pm; $K=2$ (50~K), 6 (20~K), 12 (10~K) \\
+R5 & Sweep time & $n\le T_f\,v_{\mathrm{sweep}}/(KS\Delta T_{\mathrm{range}}+10\Gamma)$ & $n\le115$ at 100~nm/s, 1~s, $K=1$ \\
+R6 & Pyrometry & differential loss drift $\le4.34\,\delta T\,(c_2/T^2)(1/\lambda_1-1/\lambda_2)$~dB; leakage weighted by Planck radiance ratio & 0.005~dB at 1000~$^\circ$C (1.3/1.55~$\mu$m); $X=-40$~dB gives 0.11~K with a 300~K hotter neighbour \\
+R7 & Intensity sensors & loss repeatability $\le4.34\,\beta\,\delta T$~dB; coherent leakage $\le(\beta\delta T/2)^2/\rho$ & route a reference arm through the same path \\
+R8 & Read-out port & use the drop port (or a critically coupled through port) of low-loss rings & over-coupled through port fails at $X=-40$~dB \\
+R9 & Switch vs passive & a tree has less loss than a passive combiner if $IL_{\mathrm{sw}}<3.01$~dB per stage & always true for MZIs \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_rule_framework.png}
+\caption{Order in which to apply the design rules, from requirements to a topology.}
+\label{fig:framework}
+\end{figure*}
+
+Three practical recommendations follow. First, for resonance thermometers read by one laser,
+\emph{synchronised dual trees} are the topology that makes ordinary MZI elements adequate; the
+price is twice the element count, which on TriPleX can be paid with stress-optic actuators whose
+static power is negligible \citep{Roeloffzen2018,Epping2017}. Second, \emph{the drop port} should be
+used for low-loss rings; this is a device decision that must be made at layout. Third, on ADS
+the minimum bend radius limits the FSR so strongly that wavelength multiplexing adds at most a
+factor of two over a 50~K span; scaling must come from switching and from adding detectors
+(Fig.~\ref{fig:design}b).
+
+\section{Comparison with existing literature}\label{sec:compare}
+The switch matrices of Table~\ref{tab:lit} were designed for data, and their reported crosstalk
+($-20$ to $-40$~dB for MZI fabrics \citep{Tanizawa2015,Bao2025}, above 60~dB extinction for MEMS
+\citep{Seok2016}) should be read against R2: MZI fabrics with $-20$~dB crosstalk would not keep
+a single-tree thermometer network neutral at 10~mK under coherent read-out, while a dual tree of
+the same elements could at the 95th percentile of our simulations (not under the worst-case
+bound), and MEMS elements could in either case. The bar--cross asymmetry reported by
+\citet{Zhu2018} appears in our model as the difference between $(\delta_1-\delta_2)^2$ and
+$(\delta_1+\delta_2)^2$, and it means that a tree can be laid out so that the leaky state is used
+least. The line-shape distortion by parasitic optical paths that \citet{Janz2023} identified in
+directly read ring thermometers is the single-sensor form of the coherent leakage analysed
+here. The row-addressed array proposed by \citet{Udoy2026} switches the laser rather than the sensor
+outputs and places one or two detectors in each cell, so it sidesteps the shared-detector leakage
+studied here at the cost of more detectors. Prior machine-learning work on photonic waveguides
+replaced mode solvers \citep{Alagappan2019,Alagappan2019b,Hammond2019} or separated overlapping
+sensor spectra \citep{Kokhanovskiy2021,Liu2024,Mikhail2024}; our finding that a
+physics-informed residual model extrapolates best is consistent with the broader view that
+learned models work best alongside physical structure \citep{Wiecha2021}.
+
+\section{Limitations}\label{sec:limits}
+\begin{itemize}
+\item \textbf{No measurements.} Every number in Sections~\ref{sec:results} and \ref{sec:ml} is
+simulated. The rules have been checked against our own simulation, not against an experiment.
+\item \textbf{Leakage model.} Leakage arises only from coupler splitting errors with perfectly
+calibrated phases and equal arm losses. Heater crosstalk, phase drift, arm-loss imbalance,
+polarisation conversion and back-reflections are not modelled; each would add leakage.
+\item \textbf{Spectral model.} MZI couplers are taken as wavelength-independent across the
+$\sim$1~nm sweep; ring resonances are Lorentzian; the laser is ideal and coherent.
+\item \textbf{Waveguide model.} Semi-vectorial; the computed mode is smaller than the published
+one, and substrate thermal expansion is not included in $S$ (conservative).
+\item \textbf{Monte Carlo size.} Eight chips per design point; tail statistics beyond the 95th
+percentile are uncertain. One ring per port was simulated; WDM was treated analytically.
+\item \textbf{Literature.} Only the TriPleX overview \citep{Roeloffzen2018} was read in full;
+the values in Table~\ref{tab:lit} come from abstracts and must be confirmed against the full
+papers. The search was not a formal systematic review.
+\item \textbf{Machine learning.} Trained and tested on synthetic data from one model; its
+accuracy says nothing about real devices.
+\end{itemize}
+
+\section{Research gaps and future directions}\label{sec:future}
+\begin{enumerate}
+\item \textbf{Measure coherent leakage into a resonance read-out.} Two drop-port rings behind one
+MZI on ADS, one heated, the leakage varied deliberately: the bias of the other ring tests rule
+R2 directly.
+\item \textbf{Dual versus single tree on one chip}, with element leakage measured per MZI, to
+test the predicted 25-fold median reduction.
+\item \textbf{Statistics of TriPleX couplers} ($\sigma_\kappa$, $\rho$) across a wafer, which set
+rule R3.
+\item \textbf{Leakage-aware fitting}: a two-resonance or interferometric fit that estimates and
+removes the leaked term could relax R2 further.
+\item \textbf{Switched pyrometry} with multimode collection and on-chip photodetectors, to escape
+the single-mode power limit.
+\item \textbf{Stress-optic actuators} for holding routes with microwatt power during long
+measurements.
+\end{enumerate}
+
+\section{Relevance to integrated photonics and high-temperature sensing}
+The analysis turns a platform property into a system limit: the low loss of Si$_3$N$_4$ allows
+narrow lines and high sensitivity per unit noise, but its large minimum bend radius caps the FSR
+and so wavelength multiplexing, which pushes scaling onto switches. For high-temperature
+pyrometry, the single-mode power limit and the Planck weighting of leakage show that switched
+integrated pyrometers need either low-noise detectors or multimode collection before switching.
+The coherent-leakage argument applies equally to other resonant sensor arrays read through
+switches or programmable meshes \citep{Bogaerts2020}.
+
+\section{Conclusion}
+Routing many optical thermometers to few detectors is a measurement problem, not only a routing
+problem. With an operational definition of measurement neutrality, closed-form rules for noise
+and bias, and checks of those rules against our own field-level Monte Carlo simulation, we find that coherent leakage is the
+dominant risk for resonance thermometers read by one laser; that synchronised input and output
+trees turn it into a second-order effect and make typical MZI elements sufficient; that
+low-loss rings must be read at the drop port; and that on the TriPleX ADS platform switching, not
+wavelength multiplexing, has to carry the scaling. These are simulation results, anchored to
+published material data and a waveguide model that reproduces the published effective index; the experiments listed in
+Section~\ref{sec:future} are needed before they can be relied on in a device.

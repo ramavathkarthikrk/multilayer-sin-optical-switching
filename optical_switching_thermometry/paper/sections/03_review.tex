@@ -1,0 +1,129 @@
+\section{Optical sensor multiplexing}\label{sec:mux}
+
+Multiplexing lets several sensors share a source, a fibre or a detector. Four schemes are in use,
+and they fail in different ways.
+
+\emph{Wavelength-division multiplexing} (WDM) gives each sensor its own spectral slot. Serial
+arrays of fibre Bragg gratings read by a scanning filter or a swept laser are the classic case
+\citep{Kersey1993,Kersey1997}. WDM needs no switching, but the number of sensors is limited by
+the source bandwidth divided by each sensor's tuning range plus a guard band; when spectra
+overlap, the peaks must be separated numerically, and neural networks have been used for that
+\citep{Kokhanovskiy2021,Liu2024}. On a chip the limit is tighter, because a ring's FSR repeats
+the spectrum.
+
+\emph{Time-division multiplexing} separates sensors by their distance along a fibre using pulses
+\citep{Kersey1997}; it needs long delays and is impractical within a chip.
+
+\emph{Space-division multiplexing with switches} connects one sensor at a time. Fibre sensor
+interrogators have long used mechanical or MEMS fibre switches this way. On a chip the switch
+network can be integrated with the sensors, as in the row-addressed electronic--photonic
+temperature array proposed by \citet{Udoy2026}, which uses a tree switch to send laser light to
+one row of sensor cells at a time.
+
+\emph{Passive combining} simply adds all sensor outputs onto one detector. It is the cheapest in
+hardware, but a single-mode $n{:}1$ combiner loses $10\log_{10}n$~dB for light arriving from one
+input: a passive, reciprocal network cannot merge several single-mode inputs into one
+single-mode output without loss. Passive combining therefore also needs WDM to tell the sensors
+apart. Hybrid schemes (switching between ports that each carry several WDM sensors) combine the
+strengths, and they turn out to be the best option on low-loss Si$_3$N$_4$ (Section~\ref{sec:rules}).
+
+\section{Integrated photonic switching technologies}\label{sec:switch}
+
+The building block of most integrated switch networks is the $2\times2$ Mach--Zehnder
+interferometer (MZI): two 3~dB couplers and a phase shifter. With perfect 50:50 couplers the MZI
+routes light completely into either output; with a power-splitting error $\delta$ in each
+coupler, some light always leaks into the wrong output. Section~\ref{sec:math} shows that the
+calibrated leakage is $(\delta_1-\delta_2)^2$ in one state and $(\delta_1+\delta_2)^2$ in the
+other, so on a chip where coupler errors are correlated one state is clean and the other is
+not. \citet{Zhu2018} observed exactly this asymmetry in silicon thermo-optic switches, with bar
+and cross extinction differing by up to 20~dB. Remedies include a second MZI to correct the
+couplers \citep{Miller2015}, arm designs that suppress random phase errors \citep{Song2021},
+and pairs of phase shifters that balance the arm losses, which brought crosstalk below
+$-40$~dB in both thermo-optic and electro-optic silicon switches \citep{Bao2025}.
+
+Phase shifters differ by platform. Thermo-optic heaters are simple and reliable but slow
+(microseconds to milliseconds) and power-hungry on Si$_3$N$_4$; efficient silicon designs exist
+\citep{Harris2014}. Electro-optic carrier-based shifters in silicon switch in nanoseconds but
+add loss \citep{Bao2025}, and a 32$\times$32 electro-optic switch has been built in a CMOS
+process \citep{Qiao2017}. Stress-optic PZT actuators on TriPleX hold a state with microwatts
+of static power \citep{Hosseini2015,Epping2017,Roeloffzen2018}, which suits sensor networks
+that hold one route for a whole measurement. MEMS-actuated adiabatic couplers avoid
+interferometric crosstalk altogether and reached extinction above 60~dB in a 64$\times$64
+crossbar \citep{Seok2016,Seok2019,ErrandoHerranz2020}. Programmable meshes of MZIs generalise
+these elements into reconfigurable circuits \citep{Bogaerts2020}.
+
+\subsection{Reported performance}
+Table~\ref{tab:lit} collects the figures reported by representative switch and sensor papers.
+Only values stated in the cited source are given; ``n.r.'' marks quantities that the source (as
+read for this review) does not report in comparable form. The table shows the main gap for our
+problem: published switch figures are optimised for data, with crosstalk quoted as an
+incoherent power ratio and loss quoted per path, whereas a thermometer needs the coherent
+leakage amplitude, the stability of the path loss and the effect on a fitted resonance.
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Reported performance of integrated switches and thermometers relevant to switched
+temperature sensing. Values as stated in each source; n.r.: not reported in comparable form;
+XT: crosstalk; ER: extinction ratio; TO: thermo-optic; EO: electro-optic.}
+\label{tab:lit}
+\begin{tabular}{p{2.0cm}p{0.6cm}p{2.0cm}p{2.4cm}p{1.9cm}p{1.8cm}p{1.4cm}p{2.4cm}}
+\toprule
+Source & Year & Technology & Architecture & Insertion loss & XT / ER & Scale & Limitation for sensing \\
+\midrule
+\citet{Tanizawa2015} & 2015 & Si, TO MZI & 32$\times$32 path-independent-loss matrix & 15.8$\pm$1.0~dB on-chip & XT $<-20$~dB (est.) & 1024 MZIs & high loss; XT too high for coherent read-out \\
+\citet{Suzuki2020} & 2020 & Si, TO MZI & 32$\times$32 path-independent-loss matrix & 10.8~dB fibre-to-fibre (mean) & not retrieved & 32 ports & designed for data traffic \\
+\citet{Seok2016} & 2016 & Si, MEMS adiabatic couplers & 64$\times$64 crossbar & 3.7~dB on-chip & ER $>60$~dB & 4096 elements & MEMS process; not on Si$_3$N$_4$ \\
+\citet{Bao2025} & 2025 & Si, TO and EO MZI & MZI fabrics with paired phase shifters & TO $<5$~dB, EO 8.5~dB on-chip & XT $<-40$~dB & n.r. & silicon platform \\
+\citet{Roeloffzen2018} & 2018 & Si$_3$N$_4$ TriPleX, TO & 3$\times$80 zero-order AWG switch & $<2$~dB (AWG) & $>12$~dB suppression & 80 outputs & TO power $\sim$300~mW per $\pi$ \\
+\citet{Epping2017} & 2017 & Si$_3$N$_4$ TriPleX, stress-optic PZT & MZI phase shifter & n.r. & n.r. & single element & $V_\pi=34$~V (14.8~mm) \\
+\citet{Udoy2026} & 2026 & Si photonics + electronics, MZI-type sensor cells & $1\times m$ tree to sensor rows & n.r. & n.r. & sensor array & routes the laser; one or two detectors per cell; simulation-based design \\
+\citet{Xu2014} & 2014 & Si ring thermometer & single sensor & -- & -- & 1 & resolution 1~mK \\
+\citet{Klimov2015} & 2015 & Si Bragg grating thermometer & single sensor & -- & -- & 1 & 5--160~$^\circ$C range \\
+\citet{Janz2023} & 2023 & Si ring thermometers & single sensor & -- & -- & 1 & 10~mK accuracy; line-shape impairments \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Switching architectures for multi-sensor systems}\label{sec:arch}
+
+Figure~\ref{fig:arch} shows the topologies compared in this work for $n$ ports served by one
+detector; the full system (Fig.~\ref{fig:system}) repeats the structure for $D$ detectors and
+places $K$ wavelength-multiplexed rings on each port, so that $N=KnD$ sensors are read.
+All topologies are deterministic: each sensor has one fixed, known path to its detector, set by
+a stored switch state, so routing needs no search and the calibration of each path can be
+stored.
+
+\begin{description}
+\item[Passive star.] A $1{:}P$ splitter feeds all ports and an $n{:}1$ combiner collects them.
+No switches; every sensor is lit and reaches the detector at once, so all $nK$ sensors on a
+detector must fit into one FSR.
+\item[Output tree (OS).] A passive $1{:}P$ splitter lights every sensor; an $n\times1$ tree of
+$n-1$ MZIs with $\log_2 n$ stages selects one port.
+\item[Input tree (IS).] A $1\times n$ MZI tree sends the laser to one port; a passive combiner
+collects the outputs.
+\item[Dual tree (DS).] Both an input and an output tree, set to the same port; $2(n-1)$ MZIs.
+\item[Crossbar and Spanke.] General $P\times D$ networks in which any port can reach any
+detector \citep{Spanke1987,Lee2019}; useful for redundancy, costly in elements or path length.
+\end{description}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_architectures.png}
+\caption{Topologies for routing $n=4$ ring sensors to one shared photodetector (PD).
+(a) Passive star: 1:$n$ splitter and $n$:1 combiner, no switches. (b) Output tree: broadcast
+illumination, $n\times1$ MZI tree. (c) Input tree: $1\times n$ MZI tree, passive combiner.
+(d) Dual tree: input and output trees set to the same sensor. Squares are $2\times2$ MZI
+elements; dashed lines are passive splitters or combiners, each costing $10\log_{10}n$~dB.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_system.png}
+\caption{Proposed system, drawn for $D=2$ detectors, $n=4$ ports per detector and $K=3$
+wavelength-multiplexed rings per port on the TriPleX ADS waveguide. A swept laser with a
+wavelength reference is split 1:$D$; each branch passes a $1\times n$ input tree, one port of
+$K$ rings in series, and an $n\times1$ output tree set to the same port. The detector traces are
+fitted and converted to temperature with stored per-path calibrations.}
+\label{fig:system}
+\end{figure*}

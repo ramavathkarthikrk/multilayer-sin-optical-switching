@@ -1,0 +1,66 @@
+{
+  "_comment": "Configuration of every project-specific dataset. Change a value, rerun generate_dataset.py, and the manifest records what was used.",
+  "D1_waveguide_sweep": {
+    "n_samples": 300,
+    "seed": 0,
+    "provenance": "analytical outputs (mode solver) on synthetic geometry samples",
+    "ranges": "src/waveguide.py:SWEEP_RANGES",
+    "grid_um": {
+      "dx": 0.05,
+      "dy": 0.025,
+      "note": "coarser than the 0.025 x 0.0125 um validation grid; at the nominal geometry S differs by 0.13% and n_eff by 5e-4"
+    }
+  },
+  "D2_network_montecarlo": {
+    "n_chips": 8,
+    "seed_rule": "chip seed = 1000*config_id + chip index; temperature draws seed = 10000 + chip seed",
+    "grid": {
+      "arch": [
+        "os",
+        "is",
+        "ds"
+      ],
+      "s": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sigma_k": [
+        0.01,
+        0.02,
+        0.03,
+        0.05,
+        0.08
+      ],
+      "rho": [
+        0.0,
+        0.5,
+        0.9
+      ],
+      "q_loaded": [
+        30000,
+        100000,
+        300000
+      ]
+    },
+    "fixed": {
+      "coherent": true,
+      "port": "drop",
+      "T0_K": 295.0,
+      "dT_range_K": 50.0,
+      "n_temp_draws": 3,
+      "pts_per_fwhm": 8,
+      "il_db": 0.3
+    },
+    "provenance": "synthetic (Monte Carlo of our field-level model)"
+  },
+  "D5_system_design_space": {
+    "n_rows": 20000,
+    "seed": 42,
+    "ranges": "src/system_dataset.py:PARAMS (each with its provenance and justification)",
+    "provenance": "synthetic inputs (Latin hypercube), analytical outputs (rules M1-M4, R1-R5)"
+  }
+}

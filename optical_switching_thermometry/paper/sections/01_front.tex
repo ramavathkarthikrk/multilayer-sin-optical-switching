@@ -1,0 +1,42 @@
+\title{Optical Switching for Thermometry and Pyrometry: Low-Loss, Deterministic Multiplexing of Many Sensors onto Few Switches}
+\author{Ramavath Karthik\\
+\small Centre for Nano Science and Engineering (CeNSE), Indian Institute of Science, Bengaluru, India\\
+\small \texttt{rkarthik@iisc.ac.in}}
+\date{Draft manuscript, \today\ -- not peer reviewed}
+\maketitle
+
+\begin{abstract}
+Integrated photonic thermometers are small, immune to electromagnetic interference and can be
+read with the frequency-metrology tools of optical communications, but each sensor normally
+needs its own laser port and photodetector. Routing many sensors through an on-chip switch
+network to a few shared detectors removes that overhead, provided the routing does not change
+the temperature that is measured. This paper reviews optical thermometry and pyrometry,
+sensor multiplexing and integrated switching from that point of view, and then turns the
+question into numbers. We define \emph{measurement-neutral} switching as routing whose
+non-calibratable bias and added noise stay within stated application tolerances, and we derive
+closed-form conditions for it from a model that runs from the waveguide cross-section to the
+fitted temperature. The model is anchored to the TriPleX asymmetric double-stripe (ADS)
+Si$_3$N$_4$ waveguide: our finite-difference solution reproduces its published effective index
+(1.537 against 1.535) and gives a ring-resonator sensitivity of 14.2~pm/K. Four results stand
+out. (i) For resonance-encoded sensors read by one narrow-linewidth laser, switch leakage acts
+coherently, so the bias grows with the square root of the element leakage $\varepsilon$; a
+single switch tree then needs $\varepsilon\le-47$~dB (worst case; $-37$~dB at the
+95th percentile of our simulations) for 10~mK at 16 sensors per detector, beyond typical
+Mach--Zehnder elements, and at their edge even at the 95th percentile. (ii) Setting an input tree and an output tree to the same port makes the
+leakage second order in $\varepsilon$ and relaxes the requirement to $-24$~dB ($-18$~dB at the
+95th percentile), at the cost of twice the switch count; across 270 simulated design pairs the
+dual tree reduced the 95th-percentile error by a median factor of 25. (iii) Low-loss rings read at an over-coupled
+through port are not measurement-neutral even at $-40$~dB leakage, because their resonance
+dip is shallow; the drop port is. (iv) Switched two-colour pyrometry over single-mode
+waveguides is limited by the $\sim$1~nW of thermal power that one mode carries at 1000~$^\circ$C
+and by leakage from hotter neighbours, which is weighted by Planck's law. Each analytic rule is
+checked against a field-level Monte Carlo simulation of 136\,080 sensors on chips with random
+coupler errors; the first-order bound held for 99.99\% of them. Machine-learning surrogates
+improve on a one-parameter physics model only modestly; a random forest trained on the residual
+of the physics model is the most accurate or tied in every test, whereas a plain random forest fails to
+extrapolate to worse fabrication. All
+data are simulated or taken from publications; no switch was fabricated for this work.
+\end{abstract}
+
+\noindent\textbf{Keywords:} integrated photonics; optical switching; photonic thermometry;
+pyrometry; sensor multiplexing; crosstalk; silicon nitride; TriPleX; design rules; machine learning

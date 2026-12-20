@@ -1,0 +1,25 @@
+quantity,value,unit,provenance,source,doi,how_obtained,read_depth
+SiO2 refractive index model,3-term Sellmeier,-,literature (experimental in source),Malitson 1965,10.1364/JOSA.55.001205,coefficients as published,abstract and coefficients
+Si3N4 refractive index model,2-term Sellmeier,-,literature (experimental in source),Luke et al. 2015,10.1364/OL.40.004823,coefficients as published,abstract and coefficients
+dn/dT Si3N4,2.45e-5,1/K,literature (experimental in source),Arbabi & Goddard 2013,10.1364/OL.38.003878,value as published,abstract
+dn/dT SiO2,0.95e-5,1/K,literature (experimental in source),Arbabi & Goddard 2013,10.1364/OL.38.003878,value as published,abstract
+ADS bottom stripe t_g1,75,nm,literature (design),Roeloffzen et al. 2018,10.1109/JSTQE.2018.2793945,Fig. 2 / Sec. II-D,full text
+ADS intermediate oxide t_int,100,nm,literature (design),Roeloffzen et al. 2018,10.1109/JSTQE.2018.2793945,Fig. 2,full text
+ADS top stripe t_g2,175,nm,literature (design),Roeloffzen et al. 2018,10.1109/JSTQE.2018.2793945,Fig. 2,full text
+ADS width,1.1,um,literature (design),Roeloffzen et al. 2018,10.1109/JSTQE.2018.2793945,Fig. 2,full text
+ADS sidewall angle,82,deg,literature (design),Roeloffzen et al. 2018,10.1109/JSTQE.2018.2793945,Fig. 2,full text
+ADS n_eff (TE00 1550 nm),1.535,-,literature (simulated in source),Roeloffzen et al. 2018,10.1109/JSTQE.2018.2793945,Table II,full text
+ADS n_g,1.77,-,literature (simulated in source),Roeloffzen et al. 2018,10.1109/JSTQE.2018.2793945,Table II,full text
+ADS MFD x,1.5,um,literature (simulated in source),Roeloffzen et al. 2018,10.1109/JSTQE.2018.2793945,Table II,full text
+ADS MFD y,1.2,um,literature (simulated in source),Roeloffzen et al. 2018,10.1109/JSTQE.2018.2793945,Table II,full text
+ADS minimum bend radius,100,um,literature,Roeloffzen et al. 2018,10.1109/JSTQE.2018.2793945,Table II,full text
+ADS propagation loss,<=0.1,dB/cm,literature (experimental in source),Roeloffzen et al. 2018,10.1109/JSTQE.2018.2793945,Table II,full text
+TriPleX thermo-optic power,~300,mW per pi,literature (experimental in source),Roeloffzen et al. 2018,10.1109/JSTQE.2018.2793945,Sec. III-D,full text
+TriPleX stress-optic actuator excess loss,<0.01,dB,literature (calculated in source),Roeloffzen et al. 2018,10.1109/JSTQE.2018.2793945,Sec. III-E,full text
+Stress-optic V_pi (14.8 mm),34,V,literature (experimental in source),Epping et al. 2017,10.1117/12.2266170,abstract,abstract
+MZI bar/cross extinction asymmetry,up to 20,dB,literature (experimental in source),Zhu et al. 2018,10.1109/JPHOT.2018.2857700,abstract,abstract
+Si TO 32x32 on-chip loss,15.8 +- 1.0,dB,literature (experimental in source),Tanizawa et al. 2015,10.1364/OE.23.017599,abstract,abstract
+Si TO 32x32 crosstalk,< -20 (estimated),dB,literature (estimated in source),Tanizawa et al. 2015,10.1364/OE.23.017599,abstract,abstract
+Si MZI fabric crosstalk,< -40,dB,literature (experimental in source),Bao et al. 2025,10.1038/s41378-025-00911-9,abstract,abstract
+Si MEMS 64x64 on-chip loss,3.7,dB,literature (experimental in source),Seok et al. 2016,10.1364/OPTICA.3.000064,abstract,abstract
+Si MEMS 64x64 extinction ratio,>60,dB,literature (experimental in source),Seok et al. 2016,10.1364/OPTICA.3.000064,abstract,abstract

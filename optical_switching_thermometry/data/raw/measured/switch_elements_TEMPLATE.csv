@@ -1,0 +1,2 @@
+chip_id,element_id,state,wavelength_nm,leakage_db,insertion_loss_db,temperature_C,instrument,date,provenance,notes
+EXAMPLE_ROW_DELETE_ME,MZI_01,bar,1550.0,-32.0,0.35,25.0,TLS+power meter,2027-01-15,experimental,"replace with real measurement; leakage = P_unwanted/P_total"
